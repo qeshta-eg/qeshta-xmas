@@ -117,8 +117,8 @@ document.getElementById('q').addEventListener('input',e=>{
 </script>
 <!--XMAS-START: seasonal layer. Delete everything from this line to XMAS-END to remove it.-->
 <style>
-#xm-bar{position:relative;z-index:30;text-align:center;font-family:'Cairo',system-ui,sans-serif;font-weight:700;font-size:13px;line-height:1;padding:9px 12px;color:#f4e0b0;background:#074a50;border-bottom:1px solid rgba(216,178,106,.55);letter-spacing:.02em}
-#xm-bar i{font-style:normal;color:#d8b26a;margin:0 10px;font-size:11px}
+#xm-bar{position:relative;z-index:30;display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,34px);direction:ltr;text-align:center;font-family:'Cairo',system-ui,sans-serif;font-weight:700;font-size:15px;line-height:1.2;padding:8px 12px 6px;--xm-t:#1fa3a8;--xm-s:#0e8a90;color:#f4e0b0;background:var(--xm-bg,#074a50);border-bottom:1px solid rgba(216,178,106,.55);letter-spacing:.02em}
+#xm-bar svg{flex:none;display:block}#xm-bar span{direction:rtl;display:block}#xm-bar em{font-style:normal;display:block;font-size:12px;letter-spacing:.18em;color:#d8b26a;margin-top:2px;direction:ltr}#xm-bar i{font-style:normal;color:#d8b26a;margin:0 10px;font-size:11px}
 #xm-stars{position:absolute;top:0;left:0;right:0;height:460px;pointer-events:none;z-index:4;overflow:hidden}
 #xm-stars b{position:absolute;color:#f4e0b0;font-weight:400;line-height:1;text-shadow:0 0 10px rgba(244,224,176,.8);animation:xmtw 3.6s ease-in-out infinite;opacity:.25}
 @keyframes xmtw{0%,100%{opacity:.18;transform:scale(.8)}50%{opacity:.95;transform:scale(1.1)}}
@@ -128,7 +128,7 @@ document.getElementById('q').addEventListener('input',e=>{
 <script>
 (function(){
  if(window.XMAS_OFF) return;
- var bar=document.createElement('div');bar.id='xm-bar';bar.innerHTML='<i>✦</i>كل سنة وانتم طيبين<i>✦</i>';
+ var bar=document.createElement('div');bar.id='xm-bar';bar.innerHTML='<svg viewBox="0 0 60 76" width="62" height="78" aria-hidden="true"><path d="M30 6l3 7 7.5 1-5.5 5 1.6 7.5L30 22.5 23.4 26.5 25 19l-5.5-5 7.5-1z" fill="#d8b26a"/><path d="M30 18 47 40H13z" fill="var(--xm-t)"/><path d="M30 31 51 56H9z" fill="var(--xm-t)" opacity=".92"/><path d="M30 44 55 70H5z" fill="var(--xm-t)" opacity=".85"/><rect x="26" y="69" width="8" height="6" rx="1" fill="#b98b3e"/><g fill="#f4e0b0"><circle cx="26" cy="36" r="1.8"/><circle cx="35" cy="49" r="1.8"/><circle cx="22" cy="58" r="1.8"/><circle cx="40" cy="63" r="1.8"/></g><path d="M16 66q14-5 28-12" stroke="#d8b26a" stroke-width="1" fill="none" opacity=".7"/></svg><span><i>✦</i>كل سنة وانتم طيبين<i>✦</i><em>2027</em></span><svg viewBox="0 0 64 76" width="66" height="78" aria-hidden="true"><path d="M10 76c0-18 8-26 22-26s22 8 22 26z" fill="var(--xm-s)"/><rect x="10" y="64" width="44" height="5" fill="#d8b26a"/><rect x="28" y="62.5" width="8" height="8" rx="1" fill="none" stroke="#f4e0b0" stroke-width="1.4"/><path d="M17 30c0-9 6-15 15-15s15 6 15 15z" fill="var(--xm-s)"/><circle cx="32" cy="36" r="13" fill="#f2d3b0"/><path d="M18 36c-1 14 6 22 14 22s15-8 14-22c-3 6-8 8-14 8s-11-2-14-8z" fill="#fff"/><path d="M15 29q17-6 34 0v6q-17-6-34 0z" fill="#fff"/><circle cx="52" cy="14" r="5" fill="#fff"/><path d="M47 18Q50 22 49 28" stroke="var(--xm-s)" stroke-width="6" fill="none"/><circle cx="27" cy="36" r="1.4" fill="#33403f"/><circle cx="37" cy="36" r="1.4" fill="#33403f"/><ellipse cx="32" cy="40" rx="2.6" ry="2" fill="#e9b99a"/></svg>';
  document.body.insertBefore(bar,document.body.firstChild);
  var st=document.createElement('div');st.id='xm-stars';
  [[8,12,16],[22,60,10],[36,24,13],[52,90,9],[66,30,15],[78,70,11],[90,14,14],[14,140,9],[46,170,12],[84,150,10],[28,230,9],[70,250,12],[95,210,9]].forEach(function(s,i){var e=document.createElement('b');e.textContent='✦';e.style.cssText='left:'+s[0]+'%;top:'+s[1]+'px;font-size:'+s[2]+'px;animation-delay:'+(i*0.45)+'s';st.appendChild(e)});
@@ -142,6 +142,7 @@ document.getElementById('q').addEventListener('input',e=>{
 })();
 </script>
 <!--XMAS-END-->
+
 
 </body>
 </html>
