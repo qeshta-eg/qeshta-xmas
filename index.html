@@ -58,6 +58,15 @@ footer b{color:var(--blue);font-weight:900}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.row .p{width:50px}.card h2 small b{width:50px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<!--PWA-START: installable app + offline cache. Remove this block, manifest.webmanifest and sw.js to undo.-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="قشطة">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+<!--PWA-END-->
 </head>
 <body>
 <header class="hero">
